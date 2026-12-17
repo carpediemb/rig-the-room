@@ -34,8 +34,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never intercept API or WebSocket routes
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
+  // Never intercept API, WebSocket, or streaming video range requests
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/ws/') ||
+    url.pathname.startsWith('/videos/')
+  ) {
     return;
   }
 

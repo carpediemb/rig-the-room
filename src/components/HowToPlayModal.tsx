@@ -29,6 +29,28 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ open, onClose })
 
         <div className="modal-body">
           <div className="rules-section">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+              <h3>Watch the 55-Second Tutorial</h3>
+              <a
+                href="/videos/how-to-play.mp4"
+                download="rig-the-room-how-to-play.mp4"
+                className="btn btn-ghost btn-sm"
+                style={{ textDecoration: 'none' }}
+              >
+                Download MP4
+              </a>
+            </div>
+            <div className="tutorial-video-frame">
+              <video
+                src="/videos/how-to-play.mp4"
+                controls
+                playsInline
+                preload="metadata"
+              />
+            </div>
+          </div>
+
+          <div className="rules-section">
             <h3>The Premise</h3>
             <p>
               Every round, everyone secretly answers an opinion question for themselves—and the room’s

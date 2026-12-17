@@ -12,6 +12,7 @@ import { CustomPromptsModal } from '../components/CustomPromptsModal';
 import { HowToPlayModal } from '../components/HowToPlayModal';
 import { LobbyBriefing } from '../components/LobbyBriefing';
 import { NumberLinePlot } from '../components/NumberLinePlot';
+import { TutorialVideoModal } from '../components/TutorialVideoModal';
 import { generateQrDataUrl } from '../lib/qrcode';
 import {
   type ConnectionStatus,
@@ -41,6 +42,7 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
   const [showCustomPrompts, setShowCustomPrompts] = useState(false);
   const [showKickPanel, setShowKickPanel] = useState(false);
   const [showJoinQr, setShowJoinQr] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const [countdownRevealedCount, setCountdownRevealedCount] = useState(0);
 
   const socketRef = useRef<RoomSocket | null>(null);
@@ -407,12 +409,20 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
                 <div className="lobby-footer-bar">
                   <div className="lobby-toggles">
                     <button
-                      id="lobby-briefing-btn"
+                      id="lobby-video-btn"
                       type="button"
                       className="btn btn-cobalt btn-sm"
+                      onClick={() => setShowVideo(true)}
+                    >
+                      ▶ 55s Tutorial Video
+                    </button>
+                    <button
+                      id="lobby-briefing-btn"
+                      type="button"
+                      className="btn btn-secondary btn-sm"
                       onClick={() => send({ type: 'HOST_SET_BRIEFING', slide: 0 })}
                     >
-                      ▶ 60s TV How-to-Play Briefing
+                      6-Slide Briefing
                     </button>
                     <button
                       id="custom-prompts-btn"
@@ -1190,6 +1200,7 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
       )}
 
       <HowToPlayModal open={showRules} onClose={() => setShowRules(false)} />
+      <TutorialVideoModal open={showVideo} onClose={() => setShowVideo(false)} />
       <CustomPromptsModal
         open={showCustomPrompts}
         customPrompts={state.customPrompts}

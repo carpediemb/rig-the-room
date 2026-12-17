@@ -366,3 +366,22 @@
 .play-header {
   padding-top: calc(14px + env(safe-area-inset-top, 0px));
 }
+
+/* 16:9 Embedded Tutorial Video Player */
+.tutorial-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #06080d;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.tutorial-video-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #06080d;
+}

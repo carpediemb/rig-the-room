@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HowToPlayModal } from '../components/HowToPlayModal';
 import { QrScannerModal } from '../components/QrScannerModal';
+import { TutorialVideoModal } from '../components/TutorialVideoModal';
 
 interface LandingPageProps {
   onNavigate: (path: string) => void;
@@ -13,6 +14,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   const [error, setError] = useState<string | null>(null);
   const [showRules, setShowRules] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
 
   const handleCreateRoom = async () => {
     setError(null);
@@ -116,13 +118,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </span>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => setShowRules(true)}
-          >
-            New here? Read the 60-second Rules Guide →
-          </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <button
+              id="landing-watch-video-btn"
+              type="button"
+              className="btn btn-cobalt"
+              onClick={() => setShowVideo(true)}
+            >
+              ▶ Watch 55s How-to-Play Video
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setShowRules(true)}
+            >
+              Read the 60s Rules Guide →
+            </button>
+          </div>
         </section>
 
         <section className="landing-actions-card" aria-label="Start or join a game">
@@ -216,6 +228,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </div>
 
       <HowToPlayModal open={showRules} onClose={() => setShowRules(false)} />
+      <TutorialVideoModal open={showVideo} onClose={() => setShowVideo(false)} />
       <QrScannerModal
         open={showScanner}
         onDetected={(code) => {
