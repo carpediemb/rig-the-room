@@ -1,0 +1,57 @@
+:root {
+  /* Studio surfaces — deep matte charcoal with layered physical depth */
+  --bg-studio: #0c0f15;
+  --bg-stage: #121721;
+  --bg-surface: #181f2c;
+  --bg-surface-elevated: #1f2838;
+  --bg-surface-hover: #263144;
+
+  /* Crisp hairline dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: rgba(226, 182, 89, 0.65);
+
+  /* Text hierarchy */
+  --text-primary: #f4f6fa;
+  --text-secondary: #b4bfd1;
+  --text-muted: #7e8ba0;
+  --text-inverse: #0c0f15;
+
+  /* Game Semantic Palette (No purple/violet!) */
+  --cobalt-600: #2563eb;
+  --cobalt-500: #3b82f6;
+  --cobalt-surface: #112447;
+  --cobalt-border: rgba(59, 130, 246, 0.42);
+
+  --amber-600: #d97706;
+  --amber-500: #f59e0b;
+  --amber-surface: #33220c;
+  --amber-border: rgba(245, 158, 11, 0.45);
+
+  --brass-500: #e2b659;
+  --brass-600: #c89836;
+  --brass-surface: #2a2313;
+
+  --crimson-600: #dc2626;
+  --crimson-500: #ef4444;
+  --crimson-surface: #341319;
+
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-surface: #0e2c23;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation */
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}

@@ -1,0 +1,18 @@
+name = "rig-the-room"
+main = "worker/index.ts"
+compatibility_date = "2025-04-01"
+account_id = "3ab8ba861c376f301ac4445ff0777f62"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/ws/*"]
+
+[[durable_objects.bindings]]
+name = "GAME_ROOMS"
+class_name = "GameRoomDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoomDO"]
