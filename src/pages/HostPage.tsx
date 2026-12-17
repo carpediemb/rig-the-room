@@ -40,6 +40,7 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
   const [showRules, setShowRules] = useState(false);
   const [showCustomPrompts, setShowCustomPrompts] = useState(false);
   const [showKickPanel, setShowKickPanel] = useState(false);
+  const [showJoinQr, setShowJoinQr] = useState(false);
   const [countdownRevealedCount, setCountdownRevealedCount] = useState(0);
 
   const socketRef = useRef<RoomSocket | null>(null);
@@ -273,9 +274,17 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
       <header className="host-topbar">
         <div className="host-brand-group">
           <div className="brand-mark">
-            <span className="brand-emblem">R</span>
+            <img src="/icons/icon-192.png" alt="Rig the Room icon" className="brand-icon-img" />
             <span>Rig the Room</span>
           </div>
+          <a
+            href="https://jengames.com"
+            target="_blank"
+            rel="noreferrer"
+            className="jengames-exclusive-link"
+          >
+            Jengames.com Exclusive Game
+          </a>
           <div className="host-room-badge">
             <span className="label">Room</span>
             <span className="code">{state.roomCode}</span>
@@ -1076,6 +1085,16 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
         </div>
 
         <div className="host-dock-group">
+          {state.phase !== 'LOBBY' && (
+            <button
+              id="host-show-qr-btn"
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setShowJoinQr(true)}
+            >
+              Show Join QR
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-ghost btn-sm"
@@ -1095,6 +1114,38 @@ export const HostPage: React.FC<HostPageProps> = ({ initialRoomCode, onNavigate 
           </button>
         </div>
       </footer>
+
+      {/* Mid-Game Join QR Modal for Late Joiners */}
+      {showJoinQr && (
+        <div className="modal-backdrop" onClick={() => setShowJoinQr(false)}>
+          <div className="modal-panel" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Join Room {state.roomCode}</h2>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setShowJoinQr(false)}
+              >
+                Close
+              </button>
+            </div>
+            <div className="modal-body" style={{ alignItems: 'center', textAlign: 'center' }}>
+              <div className="lobby-qr-frame">
+                {qrUrl ? (
+                  <img src={qrUrl} alt={`QR code to join room ${state.roomCode}`} />
+                ) : (
+                  <span style={{ color: '#0c0f15' }}>Generating QR...</span>
+                )}
+              </div>
+              <div className="lobby-big-code">{state.roomCode}</div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Late joiners who scan this QR code enter the queue and automatically play starting
+                next round!
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Kick AFK Players Drawer Modal */}
       {showKickPanel && (

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HowToPlayModal } from '../components/HowToPlayModal';
+import { QrScannerModal } from '../components/QrScannerModal';
 
 interface LandingPageProps {
   onNavigate: (path: string) => void;
@@ -11,6 +12,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   const [joining, setJoining] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showRules, setShowRules] = useState(false);
+  const [showScanner, setShowScanner] = useState(false);
 
   const handleCreateRoom = async () => {
     setError(null);
@@ -34,10 +36,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
     }
   };
 
-  const handleJoinSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const joinRoomByCode = async (rawCode: string) => {
     setError(null);
-    const code = joinCode.trim().toUpperCase().replace(/[^A-Z]/g, '');
+    const code = rawCode.trim().toUpperCase().replace(/[^A-Z]/g, '');
     if (code.length !== 4) {
       setError('Enter the 4-letter room code shown on the TV screen.');
       return;
@@ -58,23 +59,40 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
     }
   };
 
+  const handleJoinSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await joinRoomByCode(joinCode);
+  };
+
   return (
     <div className="landing-page">
       <header className="landing-header">
         <div className="brand-mark">
-          <span className="brand-emblem" aria-hidden="true">
-            R
-          </span>
+          <img
+            src="/icons/icon-192.png"
+            alt="Rig the Room icon"
+            className="brand-icon-img"
+          />
           <span>Rig the Room</span>
         </div>
-        <button
-          id="landing-how-to-play-btn"
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={() => setShowRules(true)}
-        >
-          How to Play
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <a
+            href="https://jengames.com"
+            target="_blank"
+            rel="noreferrer"
+            className="jengames-exclusive-link"
+          >
+            Jengames.com Exclusive Game
+          </a>
+          <button
+            id="landing-how-to-play-btn"
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => setShowRules(true)}
+          >
+            How to Play
+          </button>
+        </div>
       </header>
 
       <main className="landing-hero">
@@ -94,7 +112,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               <span className="landing-meta-dot" /> 5 Rounds · ~15 Mins
             </span>
             <span>
-              <span className="landing-meta-dot" /> No App Downloads
+              <span className="landing-meta-dot" /> QR Code &amp; Home Screen Ready
             </span>
           </div>
 
@@ -124,11 +142,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="action-divider">or join on your phone</div>
+          <div className="action-divider">or join on your phone / tablet</div>
 
           <form className="action-panel-block" onSubmit={handleJoinSubmit}>
             <label className="action-panel-label" htmlFor="landing-code-input">
-              Have a 4-Letter Room Code?
+              Enter 4-Letter Room Code or Scan TV QR
             </label>
             <div className="join-inline-form">
               <input
@@ -150,36 +168,63 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 {joining ? 'Joining...' : 'Join Game'}
               </button>
             </div>
+            <button
+              id="landing-scan-qr-btn"
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setShowScanner(true)}
+            >
+              Scan TV QR Code with Camera
+            </button>
           </form>
 
           {error && <div className="landing-error">{error}</div>}
         </section>
       </main>
 
-      <section className="landing-how-strip" aria-label="Quick game overview">
-        <div className="how-step-tile">
-          <div className="how-step-num">STEP 01 · BLUE</div>
-          <h3>Answer for Yourself</h3>
-          <p>Everyone secretly answers an opinion question. The honest average is frozen.</p>
-        </div>
-        <div className="how-step-tile">
-          <div className="how-step-num">STEP 02 · SECRET</div>
-          <h3>Roles Are Dealt</h3>
-          <p>Most are the Crowd. 1–4 secret Riggers see partners and a target threshold.</p>
-        </div>
-        <div className="how-step-tile">
-          <div className="how-step-num">STEP 03 · AMBER</div>
-          <h3>Bluff &amp; Guess</h3>
-          <p>Debate out loud—lying is encouraged—then lock in your guess of the room average.</p>
-        </div>
-        <div className="how-step-tile">
-          <div className="how-step-num">STEP 04 · REVEAL</div>
-          <h3>Accuse &amp; Unmask</h3>
-          <p>Vote on who rigged the room and watch the 6-beat story reveal unfold on TV.</p>
-        </div>
-      </section>
+      <div>
+        <section className="landing-how-strip" aria-label="Quick game overview">
+          <div className="how-step-tile">
+            <div className="how-step-num">STEP 01 · BLUE</div>
+            <h3>Answer for Yourself</h3>
+            <p>Everyone secretly answers an opinion question. The honest average is frozen.</p>
+          </div>
+          <div className="how-step-tile">
+            <div className="how-step-num">STEP 02 · SECRET</div>
+            <h3>Roles Are Dealt</h3>
+            <p>Most are the Crowd. 1–4 secret Riggers see partners and a target threshold.</p>
+          </div>
+          <div className="how-step-tile">
+            <div className="how-step-num">STEP 03 · AMBER</div>
+            <h3>Bluff &amp; Guess</h3>
+            <p>Debate out loud—lying is encouraged—then lock in your guess of the room average.</p>
+          </div>
+          <div className="how-step-tile">
+            <div className="how-step-num">STEP 04 · REVEAL</div>
+            <h3>Accuse &amp; Unmask</h3>
+            <p>Vote on who rigged the room and watch the 6-beat story reveal unfold on TV.</p>
+          </div>
+        </section>
+
+        <footer className="jengames-footer-note">
+          Rig the Room is a{' '}
+          <a href="https://jengames.com" target="_blank" rel="noreferrer">
+            Jengames.com Exclusive Game
+          </a>
+          .
+        </footer>
+      </div>
 
       <HowToPlayModal open={showRules} onClose={() => setShowRules(false)} />
+      <QrScannerModal
+        open={showScanner}
+        onDetected={(code) => {
+          setShowScanner(false);
+          setJoinCode(code);
+          joinRoomByCode(code);
+        }}
+        onClose={() => setShowScanner(false)}
+      />
     </div>
   );
 };

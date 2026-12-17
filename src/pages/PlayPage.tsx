@@ -6,6 +6,7 @@ import type {
   ServerToClientMessage,
 } from '@shared/types';
 import { HowToPlayModal } from '../components/HowToPlayModal';
+import { QrScannerModal } from '../components/QrScannerModal';
 import { RolePeekCard } from '../components/RolePeekCard';
 import {
   clearPlayerSession,
@@ -37,6 +38,7 @@ export const PlayPage: React.FC<PlayPageProps> = ({ initialRoomCode, onNavigate 
   const [error, setError] = useState<string | null>(null);
   const [kickedMsg, setKickedMsg] = useState<string | null>(null);
   const [showRules, setShowRules] = useState(false);
+  const [showScanner, setShowScanner] = useState(false);
 
   // Local input states for Step 1 (Personal Answer) and Step 4 (Prediction)
   const [sliderValue, setSliderValue] = useState<number>(50);
@@ -174,7 +176,7 @@ export const PlayPage: React.FC<PlayPageProps> = ({ initialRoomCode, onNavigate 
       <div className="play-shell">
         <header className="play-header">
           <button type="button" className="brand-mark" onClick={() => onNavigate('/')}>
-            <span className="brand-emblem">R</span>
+            <img src="/icons/icon-192.png" alt="Rig the Room icon" className="brand-icon-img" />
             <span>Rig the Room</span>
           </button>
           <button
@@ -200,9 +202,18 @@ export const PlayPage: React.FC<PlayPageProps> = ({ initialRoomCode, onNavigate 
               <div>
                 <h1 style={{ fontSize: '1.65rem', marginBottom: 4 }}>Join Game</h1>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                  Enter the 4-letter room code from the TV and pick a name.
+                  Scan the TV QR code or enter the 4-letter room code and pick your name.
                 </p>
               </div>
+
+              <button
+                id="play-scan-qr-btn"
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowScanner(true)}
+              >
+                Scan TV QR Code with Camera
+              </button>
 
               <div>
                 <label className="field-label" htmlFor="play-room-code">
@@ -249,9 +260,24 @@ export const PlayPage: React.FC<PlayPageProps> = ({ initialRoomCode, onNavigate 
               </button>
             </form>
           )}
+
+          <div className="jengames-footer-note">
+            <a href="https://jengames.com" target="_blank" rel="noreferrer">
+              Jengames.com Exclusive Game
+            </a>
+          </div>
         </main>
 
         <HowToPlayModal open={showRules} onClose={() => setShowRules(false)} />
+        <QrScannerModal
+          open={showScanner}
+          onDetected={(code) => {
+            setShowScanner(false);
+            setRoomCodeInput(code);
+            window.history.replaceState({}, '', `/play?code=${code}`);
+          }}
+          onClose={() => setShowScanner(false)}
+        />
       </div>
     );
   }
@@ -365,6 +391,11 @@ export const PlayPage: React.FC<PlayPageProps> = ({ initialRoomCode, onNavigate 
                 >
                   New Player? Read How to Play
                 </button>
+                <div className="jengames-footer-note" style={{ marginTop: 6 }}>
+                  <a href="https://jengames.com" target="_blank" rel="noreferrer">
+                    Jengames.com Exclusive Game
+                  </a>
+                </div>
               </div>
             )}
 

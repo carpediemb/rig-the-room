@@ -8,6 +8,14 @@ import './styles/host.css';
 import './styles/play.css';
 import './styles/rules.css';
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Service worker registration is non-fatal in unsupported contexts
+    });
+  });
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

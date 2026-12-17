@@ -272,3 +272,97 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Custom Brand Icon Image & Jengames.com Exclusive Notation */
+.brand-icon-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(226, 182, 89, 0.35);
+}
+
+.jengames-exclusive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-500);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(226, 182, 89, 0.1);
+  border: 1px solid rgba(226, 182, 89, 0.28);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.jengames-exclusive-link:hover {
+  background: rgba(226, 182, 89, 0.18);
+  border-color: rgba(226, 182, 89, 0.5);
+}
+
+.jengames-footer-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.jengames-footer-note a {
+  color: var(--brass-500);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.jengames-footer-note a:hover {
+  text-decoration: underline;
+}
+
+/* In-app Camera QR Code Scanner */
+.qr-camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 340px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #05070b;
+  border: 1px solid var(--border-strong);
+}
+
+.qr-camera-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qr-camera-reticle {
+  position: absolute;
+  inset: 16%;
+  border: 3px solid var(--brass-500);
+  border-radius: 16px;
+  box-shadow: 0 0 0 999px rgba(6, 9, 14, 0.42);
+  pointer-events: none;
+}
+
+/* Standalone PWA Safe-Area Top Support (iOS / iPad black-translucent & Android) */
+.landing-page {
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.host-shell {
+  padding-top: calc(18px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.play-header {
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
